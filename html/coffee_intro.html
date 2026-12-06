@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="探索咖啡的香氣、風味與沖煮方式，從一杯咖啡開始慢下生活。">
+  <title>COFFEE HOUSE｜一杯咖啡的美好時光</title>
+  <style>
+    :root {
+      --espresso: #38251d;
+      --coffee: #684632;
+      --caramel: #b98255;
+      --latte: #d8b895;
+      --cream: #f7f0e7;
+      --paper: #fffaf4;
+      --ink: #3d3028;
+      --muted: #806e61;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 15px 7%;
+      color: var(--paper); background: rgba(56,37,29,.96);
+      backdrop-filter: blur(10px);
+    }
+    .brand { font-family: Georgia, serif; font-size: 1.35rem; letter-spacing: .13em; font-weight: 700; }
+    .brand span { color: var(--latte); }
+    nav { display: flex; gap: 28px; font-size: .92rem; }
+    nav a { opacity: .88; transition: .2s; }
+    nav a:hover { color: var(--latte); opacity: 1; }
+    .hero {
+      min-height: 590px; display: grid; place-items: center; text-align: center;
+      padding: 90px 20px;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(35,22,16,.78), rgba(35,22,16,.38)),
+        url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=2000&q=85") center/cover;
+    }
+    .hero-content { max-width: 760px; }
+    .eyebrow { color: #e3c3a2; letter-spacing: .28em; font-size: .78rem; font-weight: 700; }
+    h1 { margin: 18px 0; font-family: Georgia, "Noto Serif TC", serif; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.16; letter-spacing: .04em; }
+    .hero p { max-width: 570px; margin: 0 auto 30px; color: #f1e6dc; font-size: 1.05rem; }
+    .button {
+      display: inline-block; padding: 12px 28px; border: 1px solid #e4c5a6;
+      border-radius: 3px; color: white; background: #8b5e40; transition: .25s;
+    }
+    .button:hover { background: #a87550; transform: translateY(-2px); }
+    section { padding: 82px 7%; }
+    .section-heading { text-align: center; margin-bottom: 42px; }
+    .section-heading small { color: var(--caramel); letter-spacing: .22em; font-weight: 700; }
+    h2 { margin: 8px 0 10px; color: var(--espresso); font-family: Georgia, "Noto Serif TC", serif; font-size: clamp(2rem, 4vw, 2.8rem); }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; max-width: 1120px; margin: auto; }
+    .intro img { width: 100%; height: 390px; object-fit: cover; border-radius: 4px; box-shadow: 18px 18px 0 #e6d5c3; }
+    .intro-copy h2 { margin-top: 0; }
+    .intro-copy p { color: var(--muted); }
+    .note { margin-top: 24px; padding-left: 18px; border-left: 3px solid var(--caramel); color: var(--coffee); font-family: Georgia, serif; font-style: italic; }
+    .beans { background: var(--paper); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1120px; margin: auto; }
+    .card { overflow: hidden; background: white; border-radius: 5px; box-shadow: 0 8px 25px rgba(67,43,29,.08); transition: .25s; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(67,43,29,.14); }
+    .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .card-body { padding: 23px; }
+    .tag { display: inline-block; padding: 3px 10px; color: #805638; background: #f2e5d8; border-radius: 30px; font-size: .75rem; }
+    h3 { margin: 12px 0 7px; color: var(--espresso); font-family: Georgia, "Noto Serif TC", serif; font-size: 1.35rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .flavor { max-width: 1000px; margin: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .flavor-item { padding: 25px 12px; text-align: center; border: 1px solid #dfcbb8; border-radius: 4px; }
+    .flavor-item .icon { font-size: 2rem; }
+    .flavor-item strong { display: block; margin-top: 7px; color: var(--coffee); }
+    .flavor-item span { color: var(--muted); font-size: .85rem; }
+    .brew { color: #f8eee4; background: var(--espresso); }
+    .brew .section-heading h2 { color: #fff5eb; }
+    .brew .section-heading p { color: #d2bba7; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1050px; margin: auto; }
+    .step { padding: 25px 22px; border-top: 1px solid #98745a; }
+    .step-number { color: #c99b72; font-family: Georgia, serif; font-size: 2rem; }
+    .step h3 { color: #f8e8d8; }
+    .step p { color: #d2bba7; font-size: .93rem; }
+    .contact { text-align: center; background: #eadaca; }
+    .contact p { color: var(--muted); }
+    footer { padding: 25px 7%; color: #d7c2b0; background: #2a1c16; text-align: center; font-size: .85rem; }
+    @media (max-width: 760px) {
+      .topbar { padding: 13px 5%; }
+      nav { gap: 12px; font-size: .8rem; }
+      .brand { font-size: 1.05rem; }
+      .hero { min-height: 520px; }
+      section { padding: 62px 6%; }
+      .intro { grid-template-columns: 1fr; gap: 30px; }
+      .intro img { height: 280px; }
+      .cards { grid-template-columns: 1fr; max-width: 460px; }
+      .flavor { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: 1fr; gap: 8px; }
+    }
+    @media (max-width: 420px) {
+      nav { gap: 8px; }
+      nav a { font-size: .72rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">COFFEE<span>.</span>HOUSE</a>
+    <nav aria-label="主要導覽">
+      <a href="#about">認識咖啡</a>
+      <a href="#beans">咖啡種類</a>
+      <a href="#flavor">風味指南</a>
+      <a href="#brew">沖煮日常</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">SLOW DOWN · SIP · ENJOY</div>
+        <h1>一杯咖啡的<br>美好時光</h1>
+        <p>從咖啡豆的香氣，到入口後的層次風味。留一點時間給自己，感受咖啡帶來的溫暖與日常。</p>
+        <a class="button" href="#about">探索咖啡世界</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="intro">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1100&q=85" alt="桌面上的咖啡與咖啡器具">
+        <div class="intro-copy">
+          <small class="eyebrow" style="color:#a87550">THE ART OF COFFEE</small>
+          <h2>不只是一杯飲品，<br>更是一種生活風格。</h2>
+          <p>咖啡是由咖啡樹果實中的種子烘焙而成。不同產地、品種、處理法與烘焙程度，會交織出截然不同的香氣與口感。</p>
+          <p>有人喜歡清爽明亮的果酸，有人偏愛厚實的堅果與巧克力香。沒有標準答案，找到自己喜歡的味道，就是最好的咖啡體驗。</p>
+          <div class="note">“Life begins after coffee.”</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="beans" id="beans">
+      <div class="section-heading">
+        <small>COFFEE BEANS</small>
+        <h2>認識常見咖啡豆</h2>
+        <p>每一種咖啡豆，都有自己的個性與迷人之處。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=900&q=85" alt="阿拉比卡咖啡豆">
+          <div class="card-body">
+            <span class="tag">香氣細緻</span>
+            <h3>阿拉比卡 Arabica</h3>
+            <p>風味層次豐富，常帶有花香、果香與柔和酸質，是精品咖啡中常見的品種。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&w=900&q=85" alt="羅布斯塔咖啡豆">
+          <div class="card-body">
+            <span class="tag">濃郁厚實</span>
+            <h3>羅布斯塔 Robusta</h3>
+            <p>口感通常較厚重，苦韻明顯、咖啡因含量較高，常用於義式配方與即溶咖啡。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=85" alt="烘焙中的咖啡豆">
+          <div class="card-body">
+            <span class="tag">風味的魔法</span>
+            <h3>烘焙程度 Roast</h3>
+            <p>淺焙保留較多明亮果酸，中焙平衡甜感與醇厚，深焙則常呈現可可、焦糖與烘烤香氣。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="flavor">
+      <div class="section-heading">
+        <small>FLAVOR NOTES</small>
+        <h2>找到你的風味偏好</h2>
+        <p>喝咖啡時，試著留意這些常見的風味線索。</p>
+      </div>
+      <div class="flavor">
+        <div class="flavor-item"><div class="icon">🍊</div><strong>柑橘果香</strong><span>明亮、清爽、活潑</span></div>
+        <div class="flavor-item"><div class="icon">🌸</div><strong>花香</strong><span>優雅、細緻、芬芳</span></div>
+        <div class="flavor-item"><div class="icon">🍯</div><strong>焦糖甜感</strong><span>圓潤、溫和、甜美</span></div>
+        <div class="flavor-item"><div class="icon">🍫</div><strong>可可堅果</strong><span>醇厚、沉穩、飽滿</span></div>
+      </div>
+    </section>
+
+    <section class="brew" id="brew">
+      <div class="section-heading">
+        <small>BREW YOUR DAY</small>
+        <h2>沖煮一杯好咖啡</h2>
+        <p>簡單的三個步驟，讓日常多一點儀式感。</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-number">01</div><h3>挑選新鮮咖啡豆</h3><p>依照喜歡的風味選擇豆子，並留意烘焙日期。現磨咖啡通常能保留更多香氣。</p></div>
+        <div class="step"><div class="step-number">02</div><h3>掌握水粉比例</h3><p>手沖可先從咖啡粉 15g 搭配熱水 225g 開始，再依個人口味調整濃淡。</p></div>
+        <div class="step"><div class="step-number">03</div><h3>慢慢品嚐</h3><p>讓咖啡稍微降溫後啜飲，感受香氣、酸甜、醇厚度與尾韻的變化。</p></div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="section-heading" style="margin-bottom:18px">
+        <small>A LITTLE COFFEE BREAK</small>
+        <h2>今天，想喝哪一種咖啡？</h2>
+        <p>不妨為自己沖一杯喜歡的咖啡，享受片刻的寧靜。</p>
+      </div>
+      <a class="button" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">回到頁首</a>
+    </section>
+  </main>
+
+  <footer>© 2026 COFFEE HOUSE · 用一杯咖啡，收藏生活的溫度。</footer>
+</body>
+</html>
