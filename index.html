@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SAP ABAP 實戰課程落地頁">
+  <title>SAP ABAP 企業級程式設計課程</title>
+  <style>
+    :root {
+      --sap-blue: #2393c5;
+      --sap-cyan: #54bfe8;
+      --night: #eef8fd;
+      --surface: #ffffff;
+      --surface-light: #dff3fc;
+      --text: #17384f;
+      --muted: #5d7e94;
+      --line: rgba(73, 150, 190, 0.24);
+      --success: #197a5b;
+      --danger: #b42318;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 82% 8%, rgba(84, 191, 232, 0.20), transparent 28rem),
+        var(--night);
+      font-family: "Microsoft JhengHei", "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+
+    /* CSS:GLOBAL-START */
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .section { padding: 88px 0; scroll-margin-top: 76px; }
+
+    .section-heading { max-width: 700px; margin-bottom: 38px; }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--sap-cyan);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+    }
+
+    .section-heading p { margin: 0; color: var(--muted); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 10px 22px;
+      color: white;
+      background: var(--sap-blue);
+      font-weight: 800;
+      cursor: pointer;
+      transition: 180ms ease;
+    }
+
+    .button:hover {
+      background: #1785e5;
+      transform: translateY(-2px);
+    }
+
+    .button-secondary {
+      border-color: var(--line);
+      background: transparent;
+    }
+
+    .button-secondary:hover { background: var(--surface-light); }
+    /* CSS:GLOBAL-END */
+
+    /* CSS:NAV-START */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(245, 251, 255, 0.94);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--sap-cyan);
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 7px rgba(37, 183, 211, 0.08);
+    }
+
+    .nav-links { display: flex; gap: 24px; }
+    .nav-link { color: var(--muted); font-size: 0.92rem; }
+    .nav-link:hover { color: var(--sap-blue); }
+
+    .menu-button {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--text);
+      background: transparent;
+      cursor: pointer;
+    }
+    /* CSS:NAV-END */
+
+    /* CSS:HERO-START */
+    .hero {
+      position: relative;
+      display: grid;
+      align-items: center;
+      min-height: 620px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(37, 183, 211, 0.14);
+      transform: rotate(30deg);
+      pointer-events: none;
+    }
+
+    .hero::before { right: -180px; width: 520px; height: 520px; }
+    .hero::after { right: 20px; width: 280px; height: 280px; }
+
+    .hero-content { position: relative; z-index: 2; max-width: 760px; }
+
+    .hero h1 {
+      margin: 12px 0 18px;
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-highlight {
+      color: var(--sap-cyan);
+    }
+
+    .hero-subtitle {
+      max-width: 620px;
+      margin: 0 0 30px;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+    /* CSS:HERO-END */
+
+    /* CSS:ABOUT-START */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+    }
+
+    .about-panel,
+    .skill-card,
+    .project-card,
+    .contact-panel {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: linear-gradient(145deg, var(--surface-light), var(--surface));
+    }
+
+    .about-panel { padding: 34px; }
+    .about-panel h3 { margin-top: 0; }
+    .about-panel p { color: var(--muted); }
+
+    .philosophy-list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .philosophy-list li {
+      border-left: 3px solid var(--sap-cyan);
+      padding: 14px 18px;
+      background: rgba(10, 110, 209, 0.06);
+    }
+    /* CSS:ABOUT-END */
+
+    /* CSS:SKILLS-START */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .skill-card { padding: 24px; }
+    .skill-number { color: var(--sap-cyan); font-size: 0.78rem; font-weight: 900; }
+    .skill-card h3 { margin: 12px 0 0; font-size: 1.05rem; }
+    /* CSS:SKILLS-END */
+
+    /* CSS:PROJECTS-START */
+    .project-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+
+    .filter-button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 16px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .filter-button.is-active {
+      border-color: var(--sap-cyan);
+      color: var(--text);
+      background: rgba(84, 191, 232, 0.18);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .project-card { overflow: hidden; }
+    .project-card.is-hidden { display: none; }
+    .project-top {
+      min-height: 150px;
+      display: grid;
+      place-items: end start;
+      padding: 20px;
+      background:
+        linear-gradient(135deg, rgba(35, 147, 197, 0.78), rgba(84, 191, 232, 0.28)),
+        var(--surface);
+    }
+
+    .project-category {
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      color: white;
+    }
+
+    .project-body { padding: 22px; }
+    .project-body h3 { margin: 0 0 8px; }
+    .project-body p { margin: 0; color: var(--muted); }
+
+    .project-detail {
+      display: none;
+      margin-top: 14px;
+      color: var(--text);
+    }
+
+    .project-card.is-expanded .project-detail { display: block; }
+
+    .expand-button {
+      margin-top: 18px;
+      border: 0;
+      padding: 0;
+      color: var(--sap-cyan);
+      background: transparent;
+      cursor: pointer;
+    }
+    /* CSS:PROJECTS-END */
+
+    /* CSS:CONTACT-START */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 20px;
+    }
+
+    .contact-panel { padding: 28px; }
+    .contact-detail { color: var(--muted); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .form-field { display: grid; gap: 7px; }
+    .form-field-full { grid-column: 1 / -1; }
+
+    .form-field label { font-size: 0.9rem; font-weight: 700; }
+
+    .form-control {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px 14px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.88);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--sap-cyan);
+      box-shadow: 0 0 0 3px rgba(37, 183, 211, 0.12);
+    }
+
+    textarea.form-control { min-height: 120px; resize: vertical; }
+    .form-error { min-height: 1.2em; color: var(--danger); font-size: 0.82rem; }
+    .form-status { min-height: 1.5em; color: var(--success); }
+    /* CSS:CONTACT-END */
+
+    /* CSS:FOOTER-START */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: white;
+      background: var(--sap-blue);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: 180ms ease;
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    /* CSS:FOOTER-END */
+
+    @media (max-width: 900px) {
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .section { padding: 66px 0; }
+      .menu-button { display: inline-grid; place-items: center; }
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        right: 14px;
+        left: 14px;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px;
+        background: var(--surface);
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-link { padding: 12px; }
+      .hero { min-height: 540px; }
+      .hero h1 { font-size: clamp(2.7rem, 13vw, 4.2rem); }
+      .skills-grid, .form-grid { grid-template-columns: 1fr; }
+      .form-field-full { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#hero" aria-label="回到頁首">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>SAP ABAP Academy</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-navigation">☰</button>
+      <nav class="nav-links" id="main-navigation" aria-label="主要導覽">
+        <a class="nav-link" href="#about">講師</a>
+        <a class="nav-link" href="#skills">技能</a>
+        <a class="nav-link" href="#projects">作品</a>
+        <a class="nav-link" href="#contact">報名</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION:HERO-START -->
+    <section class="hero" id="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">SAP ABAP / Enterprise Development</p>
+        <h1>從 ABAP 基礎到<span class="hero-highlight"><br>企業級程式設計</span></h1>
+        <p class="hero-subtitle">用實戰專案掌握 SAP 開發、報表與介面整合</p>
+        <a class="button cta-button" href="#contact">立即預約課程</a>
+      </div>
+    </section>
+    <!-- SECTION:HERO-END -->
+
+    <!-- SECTION:ABOUT-START -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">About</p>
+          <h2>實戰經驗導入課堂</h2>
+        </div>
+        <div class="about-grid">
+          <article class="about-panel">
+            <h3>講師背景</h3>
+            <p>講師擁有多年以上 SAP / ABAP 企業導入與客製開發經驗，曾參與報表、介面整合、流程優化及上線維運，將實務專案流程帶入課堂。</p>
+          </article>
+          <article class="about-panel">
+            <h3>教學核心理念</h3>
+            <ul class="philosophy-list">
+              <li>以需求分析與實作專案為核心</li>
+              <li>從資料模型、程式邏輯到效能除錯循序學習</li>
+              <li>培養可維護、可驗證且符合企業標準的 ABAP 程式能力</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION:ABOUT-END -->
+
+    <!-- SECTION:SKILLS-START -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Skills</p>
+          <h2>課程核心能力</h2>
+          <p>從語言基礎到企業資料與介面整合，建立完整開發地圖。</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card"><span class="skill-number">01</span><h3>ABAP 程式基礎與模組化開發</h3></article>
+          <article class="skill-card"><span class="skill-number">02</span><h3>SAP 資料字典與 Open SQL</h3></article>
+          <article class="skill-card"><span class="skill-number">03</span><h3>ALV 報表與螢幕流程</h3></article>
+          <article class="skill-card"><span class="skill-number">04</span><h3>報表、RFC 與介面整合</h3></article>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION:SKILLS-END -->
+
+    <!-- SECTION:PROJECTS-START -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Projects</p>
+          <h2>實戰作品展示</h2>
+          <p>透過企業情境練習需求拆解、開發與驗證。</p>
+        </div>
+        <div class="project-filters" aria-label="作品篩選">
+          <button class="filter-button is-active" type="button" data-filter="all">全部</button>
+          <button class="filter-button" type="button" data-filter="report">報表</button>
+          <button class="filter-button" type="button" data-filter="interface">介面</button>
+          <button class="filter-button" type="button" data-filter="workflow">流程</button>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card" data-category="report">
+            <div class="project-top"><span class="project-category">報表</span></div>
+            <div class="project-body">
+              <h3>企業採購報表</h3>
+              <p>統計採購週期、供應商與預算差異。</p>
+              <p class="project-detail">練習資料來源整合、ALV 欄位設計、篩選條件與效能檢核。</p>
+              <button class="expand-button" type="button" aria-expanded="false">展開說明</button>
+            </div>
+          </article>
+          <article class="project-card" data-category="interface">
+            <div class="project-top"><span class="project-category">介面</span></div>
+            <div class="project-body">
+              <h3>庫存異動介面</h3>
+              <p>透過 RFC/OData 同步倉庫與外部系統。</p>
+              <p class="project-detail">練習介面結構、錯誤處理、記錄日誌與資料一致性。</p>
+              <button class="expand-button" type="button" aria-expanded="false">展開說明</button>
+            </div>
+          </article>
+          <article class="project-card" data-category="workflow">
+            <div class="project-top"><span class="project-category">流程</span></div>
+            <div class="project-body">
+              <h3>員工差旅審核流程</h3>
+              <p>改善申請、核准與例外處理。</p>
+              <p class="project-detail">練習流程資料模型、狀態控制、權限與例外分支處理。</p>
+              <button class="expand-button" type="button" aria-expanded="false">展開說明</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION:PROJECTS-END -->
+
+    <!-- SECTION:CONTACT-START -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Contact</p>
+          <h2>預約課程諮詢</h2>
+          <p>留下資料，我們將提供課程資訊與報名說明。</p>
+        </div>
+        <div class="contact-grid">
+          <aside class="contact-panel">
+            <h3>聯絡資訊</h3>
+            <p class="contact-detail">Email：sap-abap-course@example.com</p>
+            <p class="contact-detail">電話：請填寫您的電話</p>
+          </aside>
+          <form class="contact-panel contact-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="student-name">姓名</label>
+                <input class="form-control" id="student-name" name="name" type="text" required>
+                <span class="form-error" data-error-for="name"></span>
+              </div>
+              <div class="form-field">
+                <label for="student-email">Email</label>
+                <input class="form-control" id="student-email" name="email" type="email" required>
+                <span class="form-error" data-error-for="email"></span>
+              </div>
+              <div class="form-field">
+                <label for="student-phone">電話</label>
+                <input class="form-control" id="student-phone" name="phone" type="tel" required>
+                <span class="form-error" data-error-for="phone"></span>
+              </div>
+              <div class="form-field">
+                <label for="student-course">有興趣的課程</label>
+                <select class="form-control" id="student-course" name="course" required>
+                  <option value="">請選擇課程</option>
+                  <option>SAP ABAP 基礎課程</option>
+                  <option>SAP ABAP 實戰專案</option>
+                  <option>企業報表與介面整合</option>
+                </select>
+                <span class="form-error" data-error-for="course"></span>
+              </div>
+              <div class="form-field form-field-full">
+                <label for="student-message">留言</label>
+                <textarea class="form-control" id="student-message" name="message"></textarea>
+              </div>
+              <div class="form-field form-field-full">
+                <button class="button" type="submit">送出諮詢</button>
+                <p class="form-status" role="status"></p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION:CONTACT-END -->
+  </main>
+
+  <!-- SECTION:FOOTER-START -->
+  <footer class="footer">
+    <div class="container">© 2026 SAP ABAP Academy · Enterprise Development</div>
+  </footer>
+  <!-- SECTION:FOOTER-END -->
+
+  <button class="back-to-top" type="button" aria-label="回到頂部">↑</button>
+
+  <script>
+    /* JS:GLOBAL-START */
+    const menuButton = document.querySelector(".menu-button");
+    const navLinks = document.querySelector(".nav-links");
+    const ctaButton = document.querySelector(".cta-button");
+    const backToTop = document.querySelector(".back-to-top");
+
+    menuButton.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("is-open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    ctaButton.addEventListener("click", function (event) {
+      event.preventDefault();
+      document.querySelector("#contact").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+    /* JS:GLOBAL-END */
+
+    /* JS:PROJECTS-START */
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach(function (item) {
+          item.classList.remove("is-active");
+        });
+        button.classList.add("is-active");
+
+        projectCards.forEach(function (card) {
+          const shouldShow = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("is-hidden", !shouldShow);
+        });
+      });
+    });
+
+    document.querySelectorAll(".expand-button").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const card = button.closest(".project-card");
+        const isExpanded = card.classList.toggle("is-expanded");
+        button.setAttribute("aria-expanded", String(isExpanded));
+        button.textContent = isExpanded ? "收合說明" : "展開說明";
+      });
+    });
+    /* JS:PROJECTS-END */
+
+    /* JS:CONTACT-START */
+    const contactForm = document.querySelector(".contact-form");
+    const formStatus = document.querySelector(".form-status");
+
+    function setFieldError(fieldName, message) {
+      const error = document.querySelector('[data-error-for="' + fieldName + '"]');
+      if (error) error.textContent = message;
+    }
+
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const formData = new FormData(contactForm);
+      const name = String(formData.get("name") || "").trim();
+      const email = String(formData.get("email") || "").trim();
+      const phone = String(formData.get("phone") || "").trim();
+      const course = String(formData.get("course") || "").trim();
+      let isValid = true;
+
+      setFieldError("name", "");
+      setFieldError("email", "");
+      setFieldError("phone", "");
+      setFieldError("course", "");
+      formStatus.textContent = "";
+
+      if (!name) {
+        setFieldError("name", "請輸入姓名");
+        isValid = false;
+      }
+      if (!email) {
+        setFieldError("email", "請輸入 Email");
+        isValid = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setFieldError("email", "請輸入有效的 Email 格式");
+        isValid = false;
+      }
+      if (!phone) {
+        setFieldError("phone", "請輸入電話");
+        isValid = false;
+      }
+      if (!course) {
+        setFieldError("course", "請選擇有興趣的課程");
+        isValid = false;
+      }
+
+      if (isValid) {
+        formStatus.textContent = "資料已完成驗證，謝謝您的諮詢。";
+        contactForm.reset();
+      }
+    });
+    /* JS:CONTACT-END */
+
+    /* JS:BACK_TO_TOP-START */
+    window.addEventListener("scroll", function () {
+      backToTop.classList.toggle("is-visible", window.scrollY > 420);
+    });
+
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    /* JS:BACK_TO_TOP-END */
+  </script>
+</body>
+</html>
